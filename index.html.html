@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Management Guide Ireland | UCD Smurfit MSc</title>
+<meta content="An accessible, evidence-based project management guide for small businesses and charities across Ireland. Twelve core PM disciplines covering teams, risk, leadership, ethics, sustainability, governance, strategy, planning, implementation, stakeholders, methodologies, and AI." name="description"/>
+<meta content="Priyam Kapri" name="author"/>
+<meta content="#0b0c0e" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://i.ytimg.com" rel="preconnect"/>
+<link href="https://images.unsplash.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0b0c0e;
+  --gold:#c9a84c;
+  --gold2:#e8d08a;
+  --white:#ffffff;
+  --card:#141618;
+  --border:rgba(201,168,76,0.18);
+  --muted:rgba(255,255,255,0.45);
+  --body:rgba(255,255,255,0.72);
+  --rule:rgba(201,168,76,0.2);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden;cursor:auto}
+
+/* ---- CURSOR ---- */
+#cur{display:none!important;width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .1s}
+#cur-r{display:none!important;width:32px;height:32px;border:1px solid rgba(201,168,76,.45);border-radius:50%;position:fixed;pointer-events:none;z-index:9998}
+
+/* ---- NAV ---- */
+nav{position:fixed;top:0;left:0;right:0;z-index:400;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(11,12,14,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.nav-links{display:flex;list-style:none;gap:0}
+.nav-links a{font-size:.65rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:0 .7rem;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-tag{font-size:.62rem;color:rgba(201,168,76,.55);letter-spacing:.08em;border:1px solid rgba(201,168,76,.2);padding:3px 10px;border-radius:20px}
+
+/* ---- HERO ---- */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 3rem}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 75% 50%,rgba(201,168,76,.08) 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(60,80,50,.1) 0%,transparent 60%)}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.03) 1px,transparent 1px);background-size:64px 64px}
+.hero-bg-text{position:absolute;right:-0.02em;top:50%;transform:translateY(-50%);font-family:'Cormorant Garamond',serif;font-size:clamp(12rem,20vw,26rem);font-weight:700;color:rgba(201,168,76,.035);line-height:1;user-select:none;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:860px}
+.hero-pre{display:flex;align-items:center;gap:.9rem;margin-bottom:1.8rem;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-pre::before{content:'';width:36px;height:1px;background:var(--gold)}
+.hero-pre span{font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6.5rem);font-weight:600;line-height:.95;letter-spacing:-.02em;margin-bottom:1.8rem;opacity:0;animation:fadeUp .9s .4s forwards}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-divider{width:100%;max-width:580px;height:1px;background:var(--rule);margin-bottom:1.8rem;opacity:0;animation:fadeUp .8s .55s forwards}
+.hero-desc{max-width:560px;font-size:1.05rem;font-weight:300;line-height:1.85;color:var(--body);margin-bottom:2.2rem;opacity:0;animation:fadeUp .8s .65s forwards}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;opacity:0;animation:fadeUp .8s .8s forwards}
+.chip{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.12);padding:5px 13px;border-radius:2px;transition:all .3s}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---- DISCLOSURE ---- */
+.disclosure{padding:2rem 2.5rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.disclosure-box{max-width:1100px;margin:0 auto;background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.18);border-radius:4px;padding:1.4rem 1.8rem;display:flex;gap:1.2rem;align-items:flex-start}
+.disclosure-box h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold);margin-bottom:.35rem}
+.disclosure-box p{font-size:.82rem;color:var(--muted);line-height:1.75}
+
+/* ---- TOPIC GRID NAV ---- */
+.topic-nav{padding:4rem 2.5rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.section-label{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:block}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;margin-bottom:2.2rem}
+.tn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.08)}
+.tn-card{background:var(--ink);text-decoration:none;overflow:hidden;position:relative;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .3s}
+.tn-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;transition:opacity .35s,transform .5s}
+.tn-card:hover img{opacity:.5;transform:scale(1.05)}
+.tn-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 30%,transparent 100%)}
+.tn-info{position:relative;z-index:2;padding:1rem 1.1rem}
+.tn-num{font-size:.65rem;font-weight:700;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+.tn-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--white)}
+.tn-sub{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:2px}
+
+/* ---- TOPIC SECTION ---- */
+.ts{border-bottom:1px solid rgba(255,255,255,.06);scroll-margin-top:60px}
+.ts-banner{position:relative;height:320px;overflow:hidden;display:flex;align-items:flex-end}
+.ts-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+.ts-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(11,12,14,.95) 30%,rgba(11,12,14,.3) 100%);z-index:1}
+.ts-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,12,14,1) 0%,transparent 50%);z-index:1}
+.ts-banner-content{position:relative;z-index:2;padding:2rem 2.5rem 2.5rem;width:100%}
+.ts-n{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:700;color:rgba(201,168,76,.15);line-height:1;display:block}
+.ts-tag{font-size:.65rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;display:block}
+.ts-banner-content h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:600;line-height:1.05}
+
+/* ---- TOPIC BODY ---- */
+.ts-body{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(255,255,255,.04)}
+.ts-left{padding:2.5rem;border-right:1px solid rgba(255,255,255,.06)}
+.ts-right{padding:2.5rem}
+.ts-lead{font-size:1.05rem;font-weight:300;color:var(--body);line-height:1.85;margin-bottom:1.4rem}
+.ts-text{font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.85;margin-bottom:1rem}
+.ts-text strong{color:rgba(255,255,255,.88);font-weight:600}
+
+/* CALLOUT */
+.callout{background:rgba(201,168,76,.06);border-left:3px solid var(--gold);padding:1rem 1.3rem;border-radius:0 3px 3px 0;margin:1.2rem 0}
+.callout-lbl{font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.callout p{font-size:.85rem;color:rgba(255,255,255,.65);line-height:1.7;margin:0}
+
+/* FRAMEWORK BOX */
+.fw-box{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:4px;overflow:hidden;margin-bottom:1.5rem}
+.fw-head{background:rgba(201,168,76,.1);border-bottom:1px solid rgba(201,168,76,.15);padding:.8rem 1.2rem;display:flex;align-items:center;gap:.6rem}
+.fw-head h4{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);font-weight:600}
+.fw-body{padding:1.2rem}
+.fw-body p{font-size:.83rem;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:.6rem}
+.fw-list{list-style:none}
+.fw-list li{display:flex;gap:.75rem;margin-bottom:.65rem;align-items:flex-start;font-size:.83rem;color:rgba(255,255,255,.6);line-height:1.6}
+.fw-num{min-width:22px;height:22px;background:var(--gold);color:var(--ink);font-size:.68rem;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.fw-list li strong{color:rgba(255,255,255,.88)}
+.fw-cite{padding:.75rem 1.2rem;border-top:1px solid rgba(255,255,255,.06);font-size:.72rem;color:rgba(255,255,255,.28);font-style:italic;line-height:1.6}
+
+/* TABLE */
+.fw-table{width:100%;border-collapse:collapse;font-size:.8rem;margin:.6rem 0}
+.fw-table th{background:rgba(201,168,76,.12);color:var(--gold2);padding:7px 10px;text-align:left;font-weight:600;font-size:.75rem}
+.fw-table td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.58)}
+.fw-table tr:last-child td{border-bottom:none}
+
+/* VIDEO BLOCK */
+.vid-block{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:4px;overflow:hidden;margin-bottom:1.2rem}
+.vid-tag{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06)}
+.vid-tag .dot{width:6px;height:6px;border-radius:50%;background:#e05c5c}
+.vid-tag span{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.vid-block iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+.vid-credit{padding:.65rem 1rem;font-size:.72rem;color:rgba(255,255,255,.32);font-style:italic;line-height:1.5}
+.vid-credit a{color:var(--gold);text-decoration:none}
+.vid-credit a:hover{text-decoration:underline}
+
+/* ---- PODCASTS ---- */
+.podcasts{padding:4.5rem 2.5rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.podcasts-banner{position:relative;border-radius:8px;overflow:hidden;height:220px;margin-bottom:3rem;display:flex;align-items:center}
+.podcasts-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25}
+.podcasts-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(11,12,14,.95),rgba(11,12,14,.5));z-index:1}
+.podcasts-banner-text{position:relative;z-index:2;padding:2.5rem}
+.podcasts-banner-text h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;margin-bottom:.5rem}
+.podcasts-banner-text p{font-size:.9rem;color:var(--body);max-width:500px;line-height:1.7}
+.pod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pod-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:6px;overflow:hidden;transition:border-color .3s}
+.pod-card:hover{border-color:rgba(201,168,76,.3)}
+.pod-card iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+.pod-info{padding:1.2rem}
+.pod-show{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.pod-title{font-size:.92rem;font-weight:600;color:var(--white);margin-bottom:.4rem;line-height:1.4}
+.pod-desc{font-size:.78rem;color:var(--muted);line-height:1.6}
+.pod-topics{display:flex;flex-wrap:wrap;gap:5px;margin-top:.8rem}
+.pod-topic{font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:3px 8px;border-radius:2px}
+
+/* ---- REFERENCES ---- */
+.refs{padding:4.5rem 2.5rem;background:rgba(255,255,255,.012)}
+.refs h2{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold);margin-bottom:.3rem}
+.refs-sub{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:2.2rem;display:block}
+.refs-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+.ref{padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.81rem;color:rgba(255,255,255,.48);line-height:1.65}
+.ref:last-child{border-bottom:none}
+
+/* ---- FOOTER ---- */
+footer{padding:2.5rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(201,168,76,.15)}
+.foot-logo{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gold);font-weight:600}
+.foot-info{font-size:.74rem;color:rgba(255,255,255,.25);text-align:right;line-height:1.75}
+
+/* ---- REVEAL ---- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+
+/* ---- ENGAGEMENT ADD-ONS: lightweight, no layout reset ---- */
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:9999;box-shadow:0 0 12px rgba(201,168,76,.45)}
+.start-strip{padding:3rem 2.5rem;border-bottom:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(201,168,76,.035),rgba(255,255,255,.01))}.start-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:1.4rem;align-items:stretch}.start-panel,.tool-panel,.checklist-card{background:rgba(255,255,255,.025);border:1px solid rgba(201,168,76,.14);border-radius:10px;padding:1.4rem;box-shadow:0 18px 45px rgba(0,0,0,.22)}.start-panel h2,.tool-panel h3,.checklist-card h3{font-family:'Cormorant Garamond',serif;color:var(--gold);font-weight:600;line-height:1.1;margin-bottom:.6rem}.start-panel p,.tool-panel p,.checklist-card p{font-size:.86rem;color:var(--body);line-height:1.75}.path-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1rem}.path-step{border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.18);padding:.85rem;border-radius:8px;text-decoration:none;color:var(--white);transition:transform .25s,border-color .25s,background .25s}.path-step:hover{transform:translateY(-3px);border-color:rgba(201,168,76,.35);background:rgba(201,168,76,.07)}.path-step span{display:block;color:var(--gold);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.25rem}.path-step strong{font-size:.86rem}.tool-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}.mini-tool{border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:.9rem;background:rgba(0,0,0,.18)}.mini-tool label{display:block;font-size:.68rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:.35rem 0}.mini-tool input[type=range]{width:100%;accent-color:#c9a84c}.tool-score{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);line-height:1}.tool-status{font-size:.76rem;color:var(--body);line-height:1.5}.tool-select{width:100%;background:#0f1113;color:#fff;border:1px solid rgba(201,168,76,.25);border-radius:6px;padding:.55rem;font-family:'Outfit',sans-serif;font-size:.82rem}.action-pack{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:1rem 0 1.2rem}.action-item{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:7px;padding:.75rem}.action-item b{display:block;color:var(--gold);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.25rem}.action-item span{font-size:.78rem;color:rgba(255,255,255,.62);line-height:1.55;display:block}.yt-thumb::before{content:'Curated video';position:absolute;top:9px;left:9px;z-index:3;background:rgba(0,0,0,.68);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;backdrop-filter:blur(6px)}.yt-thumb::after{content:'YouTube';position:absolute;right:9px;bottom:9px;z-index:3;background:rgba(0,0,0,.78);color:#fff;font-size:.63rem;font-weight:600;padding:4px 7px;border-radius:3px}.yt-thumb-title{padding-right:4.2rem}.final-checklist{padding:4rem 2.5rem;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.012)}.checklist-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:1.4rem}.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem}.check{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:.8rem;font-size:.82rem;color:var(--body);line-height:1.5}.check::before{content:'✓';color:var(--gold);font-weight:700;margin-right:.45rem}.mini-case{margin-top:1rem;padding:1rem;border-radius:8px;background:rgba(201,168,76,.055);border:1px solid rgba(201,168,76,.15)}.mini-case b{color:var(--gold)}@media(max-width:900px){.start-grid,.checklist-grid{grid-template-columns:1fr}.path-steps,.checks{grid-template-columns:repeat(2,1fr)}.tool-row{grid-template-columns:1fr}.action-pack{grid-template-columns:1fr}.start-strip,.final-checklist{padding:2.4rem 1.2rem}}@media(max-width:520px){.path-steps,.checks{grid-template-columns:1fr}.yt-thumb::before{font-size:.55rem}.yt-thumb::after{display:none}.yt-thumb-title{padding-right:.85rem}}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:1100px){
+  nav{padding:0 1.2rem}.nav-links,.nav-tag{display:none}
+  .hero{padding:0 1.4rem}.hero h1{font-size:2.8rem}
+  .tn-grid{grid-template-columns:repeat(2,1fr)}
+  .ts-body{grid-template-columns:1fr}
+  .ts-left{border-right:none;border-bottom:1px solid rgba(255,255,255,.06);padding:2rem 1.4rem}
+  .ts-right{padding:2rem 1.4rem}
+  .ts-banner-content{padding:1.2rem 1.4rem 1.8rem}
+  .pod-grid{grid-template-columns:1fr}
+  .refs-grid{grid-template-columns:1fr}
+  .topic-nav,.podcasts,.refs{padding:3rem 1.4rem}
+  footer{flex-direction:column;gap:.8rem;text-align:center;padding:2rem 1.4rem}
+  .foot-info{text-align:center}
+  .disclosure{padding:1.5rem 1.4rem}
+}
+
+/* ---- YOUTUBE THUMBNAIL CARDS ---- */
+.yt-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;text-decoration:none;cursor:pointer;border-radius:0}
+.yt-thumb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .3s}
+.yt-thumb-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.25) 100%);transition:background .3s;z-index:1}
+.yt-thumb:hover .yt-thumb-img{transform:scale(1.04);filter:brightness(.85)}
+.yt-thumb:hover .yt-thumb-overlay{background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.4) 45%,rgba(0,0,0,.5) 100%)}
+.yt-thumb-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:48px;z-index:2;transition:transform .3s,filter .3s;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.yt-thumb-play svg{width:100%;height:100%;display:block}
+.yt-thumb:hover .yt-thumb-play{transform:translate(-50%,-50%) scale(1.08)}
+.yt-thumb:hover .yt-play-bg{fill:#ff0000;fill-opacity:1}
+.yt-thumb-title{position:absolute;left:0;right:0;bottom:0;padding:.7rem 1rem .8rem;color:#fff;font-size:.85rem;font-weight:500;line-height:1.35;letter-spacing:0;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.8);font-family:'Outfit',sans-serif}
+.yt-thumb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.yt-thumb-badge{position:absolute;right:.55rem;bottom:.55rem;z-index:3;background:rgba(0,0,0,.85);color:#fff;border-radius:3px;padding:.16rem .42rem;font-size:.66rem;font-weight:600;letter-spacing:.02em;line-height:1.2}
+.yt-thumb-title{padding-right:4.4rem}
+.yt-thumb-img[src$='/0.jpg']{object-fit:cover}
+
+
+/* ---- NAV: Mobile hamburger + horizontal scroll fallback ---- */
+.nav-toggle{display:none;background:transparent;border:none;cursor:pointer;width:44px;height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;margin-left:auto;border-radius:4px}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--gold);transition:transform .3s,opacity .3s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:2px}
+
+/* Reduce nav padding on mid screens to fit all items */
+@media(max-width:1280px){
+  nav{padding:0 1.4rem}
+  .nav-links a{padding:0 .5rem;font-size:.62rem}
+  .nav-tag{display:none}
+}
+@media(max-width:1100px){
+  .nav-links a{padding:0 .42rem;font-size:.6rem;letter-spacing:.08em}
+}
+
+
+/* ---- Methodologies image fallback ---- */
+.tn-card .img-fallback{position:absolute;inset:0;background:linear-gradient(135deg,#1a1a2a 0%,#0b0c0e 100%);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:3rem;color:rgba(201,168,76,.18);font-style:italic}
+
+/* ---- Accessibility focus states ---- */
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:2px}
+.tn-card:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---- Hide custom cursor on touch devices ---- */
+@media(hover:none),(pointer:coarse){
+  #cur,#cur-r{display:none}
+  body{cursor:auto}
+}
+
+/* ---- RESPONSIVE: refined breakpoints ---- */
+@media(max-width:1100px){
+  nav{padding:0 1rem;height:56px}
+  .nav-toggle{display:flex}
+  .nav-links{position:fixed;top:56px;left:0;right:0;flex-direction:column;background:rgba(11,12,14,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1rem 0;max-height:calc(100vh - 56px);overflow-y:auto;transform:translateY(-110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 14px 40px rgba(0,0,0,.5);display:flex !important}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links li{width:100%}
+  .nav-links a{display:block;padding:.85rem 1.5rem;font-size:.78rem;letter-spacing:.14em;border-bottom:1px solid rgba(255,255,255,.04)}
+  .nav-tag{display:none}
+  .yt-thumb-title{font-size:.78rem;padding:.6rem .85rem .7rem}
+  .yt-thumb-play{width:54px;height:38px}
+}
+@media(max-width:600px){
+  .hero{padding:0 1.2rem;min-height:90vh}
+  .hero h1{font-size:2.4rem}
+  .hero-desc{font-size:.95rem}
+  .chip{font-size:.62rem;padding:4px 10px}
+  .topic-nav,.podcasts,.refs{padding:2.4rem 1.2rem}
+  .section-title{font-size:1.7rem}
+  .ts-banner{height:240px}
+  .ts-n{font-size:3.6rem}
+  .ts-banner-content h2{font-size:1.7rem}
+  .ts-left,.ts-right{padding:1.6rem 1.2rem}
+  .disclosure{padding:1.2rem 1rem}
+  .disclosure-box{padding:1.1rem 1.2rem;flex-direction:column;gap:.6rem}
+  .podcasts-banner{height:180px;margin-bottom:2rem}
+  .podcasts-banner-text{padding:1.5rem}
+  .podcasts-banner-text h2{font-size:1.7rem}
+  .yt-thumb-title{font-size:.74rem}
+  .pod-info{padding:1rem}
+}
+
+/* ---- Reduced motion ---- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+
+/* ---- Print styles ---- */
+@media print{
+  nav,#cur,#cur-r,.yt-thumb-play,.yt-thumb-overlay{display:none !important}
+  body{background:#fff;color:#000}
+  .ts-banner{height:auto;page-break-inside:avoid}
+}
+
+
+
+/* ---- YouTube thumbnail reliability fix ---- */
+.yt-thumb{isolation:isolate;background:#050505}
+.yt-thumb-img{background:#050505}
+.yt-thumb.loading .yt-thumb-img{opacity:.18}
+.yt-thumb.loading::before{content:'Loading YouTube thumbnail';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;z-index:0}
+.yt-thumb-badge{top:.55rem;bottom:auto;right:.55rem;background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
+.yt-thumb-title{padding-right:1rem;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0));}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+<div id="cur"></div>
+<div id="cur-r"></div>
+<!-- NAV -->
+<nav aria-label="Primary navigation">
+<a class="nav-logo" href="#top">PM Guide — Ireland</a>
+<button aria-expanded="false" aria-label="Toggle menu" class="nav-toggle" id="navToggle">
+<span></span><span></span><span></span>
+</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="#teams">Teams</a></li>
+<li><a href="#risk">Risk</a></li>
+<li><a href="#leadership">Leadership</a></li>
+<li><a href="#ethics">Ethics</a></li>
+<li><a href="#sustainability">Sustainability</a></li>
+<li><a href="#governance">Governance</a></li>
+<li><a href="#strategy">Strategy</a></li>
+<li><a href="#planning">Planning</a></li>
+<li><a href="#implementation">Implementation</a></li>
+<li><a href="#stakeholders">Stakeholders</a></li>
+<li><a href="#methodologies">Methodologies</a></li>
+<li><a href="#ai">AI</a></li>
+<li><a href="#podcasts">Podcasts</a></li>
+<li><a href="#refs">References</a></li>
+</ul>
+<div class="nav-tag">AI Use Declared ↓</div>
+</nav>
+<!-- HERO -->
+<section class="hero" id="top">
+<div class="hero-bg"></div>
+<div class="grid-lines"></div>
+<div class="hero-bg-text">PM</div>
+<div class="hero-content">
+<div class="hero-pre"><span>UCD Michael Smurfit Graduate Business School · BMGT45510 · 2026</span></div>
+<h1>A Guide to<br/><em>Project Management</em><br/>for Ireland</h1>
+<div class="hero-divider"></div>
+<p class="hero-desc">An accessible, evidence-based resource for small businesses and charities across Ireland. Twelve core PM disciplines — grounded in academic research, presented across written, video, and audio formats.</p>
+<div class="hero-chips">
+<span class="chip">Teams &amp; Leadership</span>
+<span class="chip">Risk &amp; Governance</span>
+<span class="chip">Agile &amp; Waterfall</span>
+<span class="chip">Stakeholders</span>
+<span class="chip">Ethics &amp; Sustainability</span>
+<span class="chip">AI in PM</span>
+<span class="chip">Written · Video · Audio</span>
+</div>
+</div>
+</section>
+<!-- AI DISCLOSURE -->
+<div class="disclosure">
+<div class="disclosure-box reveal">
+<div style="font-size:1.2rem;flex-shrink:0">⚙️</div>
+<div>
+<h4>AI Use Disclosure — Academic Integrity Statement</h4>
+<p>In accordance with BMGT45510 module guidelines, this website was produced with assistance from Claude (Anthropic) as a structuring and research tool. Prompts used included: <em>"For each of the 12 PM rubric topics, identify credible academic sources outside standard textbooks with relevance to Irish SMEs and charities"</em> and <em>"Summarise the practical application of [framework] for Irish SME context."</em> All AI content has been reviewed, verified against original sources, and supplemented with independent analysis. All citations are provided. Arguments, synthesis, and Irish-context application represent the author's own critical evaluation.</p>
+</div>
+</div>
+</div>
+
+<!-- QUICK START + INTERACTIVE TOOLKIT -->
+<section class="start-strip" id="toolkit"><div class="start-grid reveal"><div class="start-panel"><span class="section-label">Start Here</span><h2>Use this as a practical PM route, not just a reading guide.</h2><p>For a small business or charity project in Ireland, begin with the four areas below. They create the clearest link between objectives, people, risks and delivery.</p><div class="path-steps"><a class="path-step" href="#planning"><span>Step 1</span><strong>Plan the work</strong></a><a class="path-step" href="#stakeholders"><span>Step 2</span><strong>Map people</strong></a><a class="path-step" href="#risk"><span>Step 3</span><strong>Control risk</strong></a><a class="path-step" href="#implementation"><span>Step 4</span><strong>Deliver change</strong></a></div><div class="mini-case"><b>Mini Irish scenario:</b> A local charity launching a €20k awareness campaign can use this route to define scope, assign volunteer roles, manage funder expectations and avoid late-stage delivery surprises.</div></div><div class="tool-panel"><span class="section-label">Try It Yourself</span><h3>Mini PM Toolkit</h3><p>Quick interactive checks to make the guide feel usable for SMEs, charities and student project teams.</p><div class="tool-row"><div class="mini-tool"><label for="probRange">Risk probability</label><input id="probRange" type="range" min="1" max="5" value="3"><label for="impactRange">Risk impact</label><input id="impactRange" type="range" min="1" max="5" value="4"><div class="tool-score" id="riskScore">12</div><div class="tool-status" id="riskStatus">Mitigate and assign an owner.</div></div><div class="mini-tool"><label for="stakeholderSelect">Stakeholder type</label><select class="tool-select" id="stakeholderSelect"><option value="manage">High power / high interest</option><option value="satisfy">High power / low interest</option><option value="inform">Low power / high interest</option><option value="monitor">Low power / low interest</option></select><div class="tool-score" style="font-size:1.25rem" id="stakeholderAction">Manage closely</div><div class="tool-status" id="stakeholderText">Invite early, update often and involve in key decisions.</div></div></div></div></div></section>
+
+<!-- TOPIC GRID NAV -->
+<section class="topic-nav">
+<span class="section-label">Navigate by Topic</span>
+<h2 class="section-title">Twelve Core Disciplines</h2>
+<div class="tn-grid">
+<a class="tn-card reveal" href="#teams">
+<img alt="Team collaboration" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">01</div><div class="tn-name">Teams</div><div class="tn-sub">Tuckman · Belbin · Aristotle</div></div>
+</a>
+<a class="tn-card reveal" href="#risk">
+<img alt="Risk chess" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1535813547-99c456a41d4a?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">02</div><div class="tn-name">Risk</div><div class="tn-sub">ISO 31000 · PMBOK · Registers</div></div>
+</a>
+<a class="tn-card reveal" href="#leadership">
+<img alt="Leadership" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">03</div><div class="tn-name">Leadership</div><div class="tn-sub">Situational · EQ · Transformational</div></div>
+</a>
+<a class="tn-card reveal" href="#ethics">
+<img alt="Ethics scales" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">04</div><div class="tn-name">Ethics</div><div class="tn-sub">PMI Code · Triple Bottom Line</div></div>
+</a>
+<a class="tn-card reveal" href="#sustainability">
+<img alt="Sustainability nature" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">05</div><div class="tn-name">Sustainability</div><div class="tn-sub">UN SDGs · ESG · Circular Economy</div></div>
+</a>
+<a class="tn-card reveal" href="#governance">
+<img alt="Governance boardroom" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">06</div><div class="tn-name">Governance</div><div class="tn-sub">PRINCE2 · PMO · Charities Code</div></div>
+</a>
+<a class="tn-card reveal" href="#strategy">
+<img alt="Strategy planning" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">07</div><div class="tn-name">Strategy</div><div class="tn-sub">SWOT · PESTLE · Balanced Scorecard</div></div>
+</a>
+<a class="tn-card reveal" href="#planning">
+<img alt="Planning" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">08</div><div class="tn-name">Planning</div><div class="tn-sub">WBS · Gantt · Critical Path</div></div>
+</a>
+<a class="tn-card reveal" href="#implementation">
+<img alt="Implementation" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">09</div><div class="tn-name">Implementation</div><div class="tn-sub">Kotter · RACI · EVM</div></div>
+</a>
+<a class="tn-card reveal" href="#stakeholders">
+<img alt="Stakeholders meeting" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">10</div><div class="tn-name">Stakeholders</div><div class="tn-sub">Freeman · Power/Interest Grid</div></div>
+</a>
+<a class="tn-card reveal" href="#methodologies">
+<img alt="Methodologies agile" decoding="async" height="450" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&amp;fit=crop&amp;w=600&amp;q=80';this.onerror=function(){this.style.display='none';this.parentNode.insertAdjacentHTML('afterbegin','&lt;div class=img-fallback&gt;M&lt;/div&gt;');}" src="https://images.unsplash.com/photo-1557804483-ef3f8fbae7f9?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">11</div><div class="tn-name">Methodologies</div><div class="tn-sub">Agile · Waterfall · Scrum · Kanban</div></div>
+</a>
+<a class="tn-card reveal" href="#ai">
+<img alt="Artificial intelligence" decoding="async" height="450" loading="lazy" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&amp;fit=crop&amp;w=600&amp;q=80" width="600"/>
+<div class="tn-info"><div class="tn-num">12</div><div class="tn-name">Artificial Intelligence</div><div class="tn-sub">Tools · EU AI Act · Ethics</div></div>
+</a>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 01 TEAMS -->
+<!-- ============================================================ -->
+<section class="ts" id="teams">
+<div class="ts-banner">
+<img alt="Teams collaborating" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#1a2a1a,#0b0c0e)'" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">01</span>
+<span class="ts-tag">Topic One</span>
+<h2>Teams</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">How teams function together matters far more than simply who is on them — a finding with profound implications for resource-constrained Irish organisations.</p>
+<p class="ts-text"><strong>Tuckman's (1965) model</strong> identifies five inevitable stages: Forming, Storming, Norming, Performing, and Adjourning. Managers who understand Storming as productive tension — rather than failure — dramatically improve eventual performance. <strong>Belbin's (1981) nine team roles</strong> highlight functional gaps that small teams must consciously manage. <strong>Google's Project Aristotle (2016)</strong> found psychological safety — feeling safe to take risks without fear of humiliation — is the #1 driver of team effectiveness.</p>
+<div class="callout">
+<div class="callout-lbl">Irish Context</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Set team roles before work starts.</span></div><div class="action-item"><b>Biggest mistake</b><span>Treat storming as failure instead of managed progress.</span></div><div class="action-item"><b>Pro tip</b><span>Use psychological safety as a weekly check-in question.</span></div></div>
+<p>The Wheel and Enterprise Ireland both emphasise cross-functional team composition in funded applications. The Irish Governance Code (2021) recommends structured induction and clear role definition for new board members.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>🔄</span><h4>Tuckman's Five Stages</h4></div>
+<div class="fw-body">
+<ul class="fw-list">
+<li><span class="fw-num">1</span><span><strong>Forming</strong> — High energy, unclear direction. Define roles explicitly.</span></li>
+<li><span class="fw-num">2</span><span><strong>Storming</strong> — Conflict emerges. Do not suppress — managed conflict builds stronger norms.</span></li>
+<li><span class="fw-num">3</span><span><strong>Norming</strong> — Trust develops; collaboration becomes natural.</span></li>
+<li><span class="fw-num">4</span><span><strong>Performing</strong> — High output, shared accountability. Leadership can step back.</span></li>
+<li><span class="fw-num">5</span><span><strong>Adjourning</strong> — Closure matters. Capture lessons before disbanding.</span></li>
+</ul>
+</div>
+<div class="fw-cite">Tuckman, B.W. (1965). Psychological Bulletin, 63(6), 384–399. · Belbin, R.M. (1981). Management Teams. Butterworth-Heinemann.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Animated Explainer</span></div>
+<a aria-label="Watch on YouTube: Tuckman’s 5 Stages of Team Development" class="loading yt-thumb" href="https://www.youtube.com/watch?v=-RwkZxGPQb8" rel="noopener noreferrer" target="_blank"><img alt="Tuckman’s 5 Stages of Team Development" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/-RwkZxGPQb8/0.jpg" data-thumb-hq="https://img.youtube.com/vi/-RwkZxGPQb8/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/-RwkZxGPQb8/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/-RwkZxGPQb8/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/-RwkZxGPQb8/sddefault.jpg" data-ytid="-RwkZxGPQb8" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/-RwkZxGPQb8/hqdefault.jpg';" src="https://img.youtube.com/vi/-RwkZxGPQb8/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Tuckman’s 5 Stages of Team Development</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Tuckman’s 5 Stages of Team Development</strong> — <a href="https://www.youtube.com/@Onlinepmcourses" rel="noopener" target="_blank">Online PM Courses</a> · High-view project management explainer on forming, storming, norming, performing and adjourning. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Google Research</span></div>
+<a aria-label="Watch on YouTube: Building a Psychologically Safe Workplace" class="loading yt-thumb" href="https://www.youtube.com/watch?v=LhoLuui9gX8" rel="noopener noreferrer" target="_blank"><img alt="Building a Psychologically Safe Workplace" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/LhoLuui9gX8/0.jpg" data-thumb-hq="https://img.youtube.com/vi/LhoLuui9gX8/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/LhoLuui9gX8/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/LhoLuui9gX8/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/LhoLuui9gX8/sddefault.jpg" data-ytid="LhoLuui9gX8" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/LhoLuui9gX8/hqdefault.jpg';" src="https://img.youtube.com/vi/LhoLuui9gX8/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Building a Psychologically Safe Workplace</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Building a Psychologically Safe Workplace</strong> — <a href="https://www.youtube.com/@TEDx" rel="noopener" target="_blank">TEDx Talks / Amy Edmondson</a> · Highly viewed TEDx talk explaining psychological safety for teams. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 02 RISK -->
+<!-- ============================================================ -->
+<section class="ts" id="risk">
+<div class="ts-banner">
+<img alt="Risk chess pieces" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#1a1010,#0b0c0e)'" src="https://images.unsplash.com/photo-1535813547-99c456a41d4a?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">02</span>
+<span class="ts-tag">Topic Two</span>
+<h2>Risk Management</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">Effective risk management is not about eliminating uncertainty — it is about making informed decisions about which risks to accept, mitigate, transfer, or avoid.</p>
+<p class="ts-text"><strong>ISO 31000:2018</strong> provides the international standard, defining risk as the "effect of uncertainty on objectives." The <strong>PMI PMBOK (7th Ed.)</strong> identifies four response strategies: Avoid, Mitigate, Transfer, and Accept. The Charities Regulator (2023) now explicitly requires Irish charities to maintain a risk register reviewed annually by the board. A risk identified and accepted is governance. A risk never considered that materialises is a governance failure.</p>
+<div class="callout">
+<div class="callout-lbl">Optimism Bias Warning</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Create a simple risk register with owner and review date.</span></div><div class="action-item"><b>Biggest mistake</b><span>Only discussing risks after they become issues.</span></div><div class="action-item"><b>Pro tip</b><span>Score probability × impact and escalate anything above 12.</span></div></div>
+<p>Flyvbjerg et al. (2003) found projects systematically underestimate costs and durations. Build 15–20% contingency reserve at initiation. This is not pessimism — it is evidence-based practice.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>⚠️</span><h4>Probability / Impact Matrix</h4></div>
+<div class="fw-body">
+<table class="fw-table">
+<tr><th>Probability</th><th>Low Impact</th><th>High Impact</th></tr>
+<tr><td><strong>High</strong></td><td style="color:#e8c85a">Mitigate</td><td style="color:#e05c5c">Avoid / Escalate</td></tr>
+<tr><td><strong>Low</strong></td><td style="color:#5cc87a">Accept</td><td style="color:#e8c85a">Transfer / Mitigate</td></tr>
+</table>
+<p>Risk Score = Probability × Impact (1–5 scale). Scores above 12: immediate action. Scores 8–12: assigned owner &amp; monthly review.</p>
+</div>
+<div class="fw-cite">ISO 31000:2018. · PMI (2021). PMBOK, 7th Ed. · Flyvbjerg et al. (2003). Megaprojects and Risk. Cambridge UP.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Animated Explainer</span></div>
+<a aria-label="Watch on YouTube: Risk Management 101: Introduction to Project Risk Management" class="loading yt-thumb" href="https://www.youtube.com/watch?v=Nwl7PquhU5U" rel="noopener noreferrer" target="_blank"><img alt="Risk Management 101: Introduction to Project Risk Management" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/Nwl7PquhU5U/0.jpg" data-thumb-hq="https://img.youtube.com/vi/Nwl7PquhU5U/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/Nwl7PquhU5U/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/Nwl7PquhU5U/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/Nwl7PquhU5U/sddefault.jpg" data-ytid="Nwl7PquhU5U" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/Nwl7PquhU5U/hqdefault.jpg';" src="https://img.youtube.com/vi/Nwl7PquhU5U/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Risk Management 101: Introduction to Project Risk Management</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Risk Management 101: Introduction to Project Risk Management</strong> — <a href="https://www.youtube.com/@Onlinepmcourses" rel="noopener" target="_blank">Online PM Courses</a> · Practical project-risk overview for identifying and controlling uncertainty. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Practical Guide</span></div>
+<a aria-label="Watch on YouTube: Project Risk Management: How to Manage Project Risk" class="loading yt-thumb" href="https://www.youtube.com/watch?v=xXV_gjtXMSk" rel="noopener noreferrer" target="_blank"><img alt="Project Risk Management: How to Manage Project Risk" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/xXV_gjtXMSk/0.jpg" data-thumb-hq="https://img.youtube.com/vi/xXV_gjtXMSk/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/xXV_gjtXMSk/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/xXV_gjtXMSk/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/xXV_gjtXMSk/sddefault.jpg" data-ytid="xXV_gjtXMSk" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/xXV_gjtXMSk/hqdefault.jpg';" src="https://img.youtube.com/vi/xXV_gjtXMSk/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Project Risk Management: How to Manage Project Risk</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Project Risk Management: How to Manage Project Risk</strong> — <a href="https://www.youtube.com/@Onlinepmcourses" rel="noopener" target="_blank">Online PM Courses</a> · Clear guide to project risk techniques and response planning. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 03 LEADERSHIP -->
+<!-- ============================================================ -->
+<section class="ts" id="leadership">
+<div class="ts-banner">
+<img alt="Leadership" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#101a2a,#0b0c0e)'" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">03</span>
+<span class="ts-tag">Topic Three</span>
+<h2>Leadership</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">Kotter (1990) distinguished management — mastery of complexity — from leadership — navigation of change. Projects require both. Organisations that confuse the two tend to over-manage and under-lead.</p>
+<p class="ts-text"><strong>Hersey and Blanchard's (1969) Situational Leadership</strong> shows that effective leaders adapt their style — Directing, Coaching, Supporting, or Delegating — based on each person's readiness for each task. <strong>Goleman's (1995) EQ framework</strong> — self-awareness, self-regulation, motivation, empathy, and social skills — consistently predicts leadership effectiveness under pressure. <strong>Burns (1978)</strong> distinguishes transactional (daily delivery) from transformational (vision and change) leadership — the best project leaders blend both.</p>
+<div class="callout">
+<div class="callout-lbl">Irish Voluntary Sector</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Adapt your leadership style to task readiness.</span></div><div class="action-item"><b>Biggest mistake</b><span>Using one style for every team member.</span></div><div class="action-item"><b>Pro tip</b><span>Blend direction for clarity with empathy for motivation.</span></div></div>
+<p>Pink's (2009) Drive model — Autonomy, Mastery, Purpose — is especially applicable to volunteer-led charities. Extrinsic rewards cannot motivate unpaid contributors; connecting work to mission is essential.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>🎯</span><h4>Situational Leadership — Four Styles</h4></div>
+<div class="fw-body">
+<ul class="fw-list">
+<li><span class="fw-num">S1</span><span><strong>Directing</strong> — High task, low relationship. New team members on unfamiliar tasks.</span></li>
+<li><span class="fw-num">S2</span><span><strong>Coaching</strong> — High task, high relationship. Motivated but still developing contributors.</span></li>
+<li><span class="fw-num">S3</span><span><strong>Supporting</strong> — Low task, high relationship. Capable but occasionally uncertain individuals.</span></li>
+<li><span class="fw-num">S4</span><span><strong>Delegating</strong> — Low task, low relationship. Experienced, confident team members.</span></li>
+</ul>
+</div>
+<div class="fw-cite">Hersey &amp; Blanchard (1969). Training &amp; Development Journal, 23(5). · Goleman, D. (1995). Emotional Intelligence. Bantam. · Burns, J.M. (1978). Leadership. Harper &amp; Row.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · TED Talk</span></div>
+<a aria-label="Watch on YouTube: Why Good Leaders Make You Feel Safe" class="loading yt-thumb" href="https://www.youtube.com/watch?v=lmyZMtPVodo" rel="noopener noreferrer" target="_blank"><img alt="Why Good Leaders Make You Feel Safe" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/lmyZMtPVodo/0.jpg" data-thumb-hq="https://img.youtube.com/vi/lmyZMtPVodo/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/lmyZMtPVodo/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/lmyZMtPVodo/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/lmyZMtPVodo/sddefault.jpg" data-ytid="lmyZMtPVodo" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/lmyZMtPVodo/hqdefault.jpg';" src="https://img.youtube.com/vi/lmyZMtPVodo/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Why Good Leaders Make You Feel Safe</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Why Good Leaders Make You Feel Safe</strong> — <a href="https://www.youtube.com/@TED" rel="noopener" target="_blank">TED / Simon Sinek</a> · Highly viewed leadership talk on safety, trust and team performance. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Animated Explainer</span></div>
+<a aria-label="Watch on YouTube: How Great Leaders Inspire Action" class="loading yt-thumb" href="https://www.youtube.com/watch?v=qp0HIF3SfI4" rel="noopener noreferrer" target="_blank"><img alt="How Great Leaders Inspire Action" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/qp0HIF3SfI4/0.jpg" data-thumb-hq="https://img.youtube.com/vi/qp0HIF3SfI4/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/qp0HIF3SfI4/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/qp0HIF3SfI4/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/qp0HIF3SfI4/sddefault.jpg" data-ytid="qp0HIF3SfI4" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/qp0HIF3SfI4/hqdefault.jpg';" src="https://img.youtube.com/vi/qp0HIF3SfI4/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">How Great Leaders Inspire Action</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>How Great Leaders Inspire Action</strong> — <a href="https://www.youtube.com/@TED" rel="noopener" target="_blank">TED / Simon Sinek</a> · Classic high-view leadership talk on purpose-led communication. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 04 ETHICS -->
+<!-- ============================================================ -->
+<section class="ts" id="ethics">
+<div class="ts-banner">
+<img alt="Ethics balance scales" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#1a150a,#0b0c0e)'" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">04</span>
+<span class="ts-tag">Topic Four</span>
+<h2>Ethics</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">Ethics in project management is the foundation of trust — with clients, funders, team members, and communities. For Irish charities, public trust is existential: one governance scandal can destroy decades of goodwill.</p>
+<p class="ts-text">The <strong>PMI Code of Ethics (2006)</strong> establishes four core values: Responsibility, Respect, Fairness, and Honesty. <strong>Elkington's Triple Bottom Line (1994)</strong> evaluates projects across People, Planet, and Profit — a project delivering cost savings through exploitation fails on two axes regardless of ROI. In Ireland, the <strong>Charities Act 2009</strong> and <strong>Companies Act 2014</strong> impose fiduciary duties requiring all material decisions to be documented and traceable to charitable objects.</p>
+<div class="callout">
+<div class="callout-lbl">Practical Decision Test</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Document the reason behind major decisions.</span></div><div class="action-item"><b>Biggest mistake</b><span>Assuming ethical intent is enough without evidence.</span></div><div class="action-item"><b>Pro tip</b><span>Use the newspaper test before high-stakes choices.</span></div></div>
+<p>Josephson's model: Is it legal? Is it balanced — fair to all parties? How would this look if reported publicly? Apply all three under pressure. If uncertain on any, seek additional input first.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>⚖️</span><h4>PMI Four Core Values</h4></div>
+<div class="fw-body">
+<ul class="fw-list">
+<li><span class="fw-num">R</span><span><strong>Responsibility</strong> — We own the consequences of our decisions and do not deflect blame.</span></li>
+<li><span class="fw-num">R</span><span><strong>Respect</strong> — We honour the dignity of every individual regardless of role.</span></li>
+<li><span class="fw-num">F</span><span><strong>Fairness</strong> — We apply consistent, transparent criteria in all decisions.</span></li>
+<li><span class="fw-num">H</span><span><strong>Honesty</strong> — We communicate truthfully, including bad news.</span></li>
+</ul>
+</div>
+<div class="fw-cite">PMI (2006). Code of Ethics and Professional Conduct. · Elkington, J. (1994). California Management Review, 36(2), 90–100. · Charities Act 2009, Ireland.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · TED Talk</span></div>
+<a aria-label="Watch on YouTube: The Lost Art of Democratic Debate" class="loading yt-thumb" href="https://www.youtube.com/watch?v=kBdfcR-8hEY" rel="noopener noreferrer" target="_blank"><img alt="The Lost Art of Democratic Debate" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/kBdfcR-8hEY/0.jpg" data-thumb-hq="https://img.youtube.com/vi/kBdfcR-8hEY/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/kBdfcR-8hEY/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/kBdfcR-8hEY/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/kBdfcR-8hEY/sddefault.jpg" data-ytid="kBdfcR-8hEY" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/kBdfcR-8hEY/hqdefault.jpg';" src="https://img.youtube.com/vi/kBdfcR-8hEY/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">The Lost Art of Democratic Debate</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>The Lost Art of Democratic Debate</strong> — <a href="https://www.youtube.com/@TED" rel="noopener" target="_blank">TED / Michael Sandel</a> · Ethics-focused TED talk useful for decision-making and public reasoning. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Business Ethics</span></div>
+<a aria-label="Watch on YouTube: Project Management and Ethics" class="loading yt-thumb" href="https://www.youtube.com/watch?v=CvUo8VU0q_w" rel="noopener noreferrer" target="_blank"><img alt="Project Management and Ethics" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/CvUo8VU0q_w/0.jpg" data-thumb-hq="https://img.youtube.com/vi/CvUo8VU0q_w/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/CvUo8VU0q_w/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/CvUo8VU0q_w/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/CvUo8VU0q_w/sddefault.jpg" data-ytid="CvUo8VU0q_w" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/CvUo8VU0q_w/hqdefault.jpg';" src="https://img.youtube.com/vi/CvUo8VU0q_w/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Project Management and Ethics</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Project Management and Ethics</strong> — <a href="https://www.youtube.com/@Onlinepmcourses" rel="noopener" target="_blank">Online PM Courses</a> · Project-management-specific video on ethical issues and professional responsibility. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 05 SUSTAINABILITY -->
+<!-- ============================================================ -->
+<section class="ts" id="sustainability">
+<div class="ts-banner">
+<img alt="Sustainability forest" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#0a1a0a,#0b0c0e)'" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">05</span>
+<span class="ts-tag">Topic Five</span>
+<h2>Sustainability</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">Sustainability is now a funding condition, regulatory expectation, and competitive differentiator for Irish businesses. The UN's 17 SDGs (2015) provide a globally recognised framework any project can anchor to.</p>
+<p class="ts-text">The <strong>Ellen MacArthur Foundation's Circular Economy (2013)</strong> model keeps materials in productive use as long as possible — translating to supplier selection, packaging, and waste diversion for Irish SMEs. <strong>ESG reporting</strong>, while originating in large-corporate contexts, is filtering into Enterprise Ireland and EU LEADER funding criteria. The SEAI's Better Energy Communities programme provides direct grants for energy efficiency — accessible to small organisations and charities in Ireland.</p>
+<div class="callout">
+<div class="callout-lbl">SDG Mapping — Practical Step</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Connect each project to at least one SDG or ESG goal.</span></div><div class="action-item"><b>Biggest mistake</b><span>Adding sustainability after the plan is already fixed.</span></div><div class="action-item"><b>Pro tip</b><span>Build reuse, waste and community impact into procurement.</span></div></div>
+<p>At project initiation, explicitly map deliverables to 2–3 relevant SDGs. This strengthens funder reporting and signals strategic awareness to evaluators and grant reviewers.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>🌱</span><h4>Key SDGs for Irish SMEs &amp; Charities</h4></div>
+<div class="fw-body">
+<table class="fw-table">
+<tr><th>SDG</th><th>Irish Relevance</th></tr>
+<tr><td style="color:var(--gold2)"><strong>SDG 8</strong></td><td>Decent Work — fair employment, living wage</td></tr>
+<tr><td style="color:var(--gold2)"><strong>SDG 10</strong></td><td>Reduced Inequalities — accessible services</td></tr>
+<tr><td style="color:var(--gold2)"><strong>SDG 11</strong></td><td>Sustainable Cities — urban community projects</td></tr>
+<tr><td style="color:var(--gold2)"><strong>SDG 13</strong></td><td>Climate Action — SEAI compliance, energy use</td></tr>
+<tr><td style="color:var(--gold2)"><strong>SDG 17</strong></td><td>Partnerships — Enterprise Ireland, Local Enterprise Offices</td></tr>
+</table>
+</div>
+<div class="fw-cite">UN (2015). 2030 Agenda for Sustainable Development. Resolution A/RES/70/1. · Ellen MacArthur Foundation (2013). Towards the Circular Economy.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · UN Official Animation</span></div>
+<a aria-label="Watch on YouTube: Sustainability in Project Management" class="loading yt-thumb" href="https://www.youtube.com/watch?v=r9kka5Ge3io" rel="noopener noreferrer" target="_blank"><img alt="Sustainability in Project Management" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/r9kka5Ge3io/0.jpg" data-thumb-hq="https://img.youtube.com/vi/r9kka5Ge3io/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/r9kka5Ge3io/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/r9kka5Ge3io/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/r9kka5Ge3io/sddefault.jpg" data-ytid="r9kka5Ge3io" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/r9kka5Ge3io/hqdefault.jpg';" src="https://img.youtube.com/vi/r9kka5Ge3io/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Sustainability in Project Management</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Sustainability in Project Management</strong> — <a href="https://www.youtube.com/@Onlinepmcourses" rel="noopener" target="_blank">Online PM Courses</a> · Project-management-focused sustainability explainer. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Circular Economy</span></div>
+<a aria-label="Watch on YouTube: Sustainable Project Management: From Planning to Delivery" class="loading yt-thumb" href="https://www.youtube.com/watch?v=lUurqVyenZk" rel="noopener noreferrer" target="_blank"><img alt="Sustainable Project Management: From Planning to Delivery" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/lUurqVyenZk/0.jpg" data-thumb-hq="https://img.youtube.com/vi/lUurqVyenZk/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/lUurqVyenZk/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/lUurqVyenZk/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/lUurqVyenZk/sddefault.jpg" data-ytid="lUurqVyenZk" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/lUurqVyenZk/hqdefault.jpg';" src="https://img.youtube.com/vi/lUurqVyenZk/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Sustainable Project Management: From Planning to Delivery</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Sustainable Project Management: From Planning to Delivery</strong> — <a href="https://www.youtube.com/@associationforprojectmanagement" rel="noopener" target="_blank">Association for Project Management</a> · Professional sustainability guidance for embedding sustainability through project delivery. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 06 GOVERNANCE -->
+<!-- ============================================================ -->
+<section class="ts" id="governance">
+<div class="ts-banner">
+<img alt="Governance boardroom" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#0a0a1a,#0b0c0e)'" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">06</span>
+<span class="ts-tag">Topic Six</span>
+<h2>Governance</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">Governance is the system through which projects are authorised, monitored, and held accountable. Without it, even well-intentioned projects drift off scope, overspend, and fail to deliver.</p>
+<p class="ts-text"><strong>PRINCE2</strong> (Axelos, 2017), widely adopted in Irish public sector, provides a scalable governance framework built on seven principles. Its "manage by exception" principle is particularly valuable: decisions within tolerance are delegated; decisions beyond tolerance are escalated — creating accountability without bureaucratic paralysis. The <strong>Irish Governance Code (2021)</strong> establishes five principles for all community, voluntary, and charitable organisations — directly mappable to PRINCE2's governance structure.</p>
+<div class="callout">
+<div class="callout-lbl">Most Common Irish Governance Failure</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Define decision rights before delivery begins.</span></div><div class="action-item"><b>Biggest mistake</b><span>Letting informal approvals replace governance.</span></div><div class="action-item"><b>Pro tip</b><span>Use a one-page governance map for SMEs and charities.</span></div></div>
+<p>Not fraud — it is decision-making without documentation. When trustees cannot demonstrate why a significant project decision was made, they cannot defend it to funders or the Charities Regulator. Document everything material.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>🏛️</span><h4>PRINCE2 Seven Principles</h4></div>
+<div class="fw-body">
+<ul class="fw-list">
+<li><span class="fw-num">1</span><span><strong>Continued business justification</strong> — If the business case fails, stop the project.</span></li>
+<li><span class="fw-num">2</span><span><strong>Learn from experience</strong> — Lessons captured, shared, and applied.</span></li>
+<li><span class="fw-num">3</span><span><strong>Defined roles</strong> — Clear accountability at every governance level.</span></li>
+<li><span class="fw-num">4</span><span><strong>Manage by stages</strong> — Controlled phases with formal stage gates.</span></li>
+<li><span class="fw-num">5</span><span><strong>Manage by exception</strong> — Delegated authority within defined tolerances.</span></li>
+<li><span class="fw-num">6</span><span><strong>Focus on products</strong> — Deliverables clearly specified upfront.</span></li>
+<li><span class="fw-num">7</span><span><strong>Tailor to environment</strong> — Scale governance to project complexity.</span></li>
+</ul>
+</div>
+<div class="fw-cite">Axelos (2017). Managing Successful Projects with PRINCE2, 6th Ed. TSO. · Turner, J.R. (2009). Handbook of Project-Based Management, 3rd Ed. McGraw-Hill.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Animated Overview</span></div>
+<a aria-label="Watch on YouTube: Governance: The Secret Weapon of Great Project Managers" class="loading yt-thumb" href="https://www.youtube.com/watch?v=qoi6B56rj2I" rel="noopener noreferrer" target="_blank"><img alt="Governance: The Secret Weapon of Great Project Managers" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/qoi6B56rj2I/0.jpg" data-thumb-hq="https://img.youtube.com/vi/qoi6B56rj2I/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/qoi6B56rj2I/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/qoi6B56rj2I/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/qoi6B56rj2I/sddefault.jpg" data-ytid="qoi6B56rj2I" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/qoi6B56rj2I/hqdefault.jpg';" src="https://img.youtube.com/vi/qoi6B56rj2I/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Governance: The Secret Weapon of Great Project Managers</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Governance: The Secret Weapon of Great Project Managers</strong> — <a href="https://www.youtube.com/@Onlinepmcourses" rel="noopener" target="_blank">Online PM Courses</a> · Project governance explainer focused on clarity, decisions and accountability. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Corporate Governance</span></div>
+<a aria-label="Watch on YouTube: What is Project Governance? Project Management in Under 5" class="loading yt-thumb" href="https://www.youtube.com/watch?v=qoro7iML1DA" rel="noopener noreferrer" target="_blank"><img alt="What is Project Governance? Project Management in Under 5" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/qoro7iML1DA/0.jpg" data-thumb-hq="https://img.youtube.com/vi/qoro7iML1DA/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/qoro7iML1DA/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/qoro7iML1DA/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/qoro7iML1DA/sddefault.jpg" data-ytid="qoro7iML1DA" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/qoro7iML1DA/hqdefault.jpg';" src="https://img.youtube.com/vi/qoro7iML1DA/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">What is Project Governance? Project Management in Under 5</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>What is Project Governance? Project Management in Under 5</strong> — <a href="https://www.youtube.com/@Onlinepmcourses" rel="noopener" target="_blank">Online PM Courses</a> · Short project governance overview for boards, sponsors and PMs. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 07 STRATEGY -->
+<!-- ============================================================ -->
+<section class="ts" id="strategy">
+<div class="ts-banner">
+<img alt="Strategy planning whiteboard" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#1a1a0a,#0b0c0e)'" src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">07</span>
+<span class="ts-tag">Topic Seven</span>
+<h2>Strategy</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">Projects without strategic alignment deliver outputs that may be on time and on budget, yet fail to create value. Ensuring every project links to a documented organisational objective is the most overlooked step in Irish small organisations.</p>
+<p class="ts-text"><strong>SWOT analysis</strong> forces explicit honesty about organisational strengths, weaknesses, opportunities, and threats before committing resources. <strong>PESTLE</strong> (Political, Economic, Social, Technological, Legal, Environmental) is especially important in Ireland given EU regulation, evolving SEAI policy, and the housing crisis's effect on workforce availability. <strong>Kaplan &amp; Norton's Balanced Scorecard (1992)</strong> translates strategy into measurable objectives — for Irish charities, the Financial perspective is usefully replaced with Mission Impact.</p>
+<div class="callout">
+<div class="callout-lbl">Strategic Alignment Test</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Explain how the project supports business objectives.</span></div><div class="action-item"><b>Biggest mistake</b><span>Delivering outputs that do not change outcomes.</span></div><div class="action-item"><b>Pro tip</b><span>Use a balanced scorecard to connect actions to value.</span></div></div>
+<p>Before approving any project, ask: which documented strategic objective does this directly advance? If the answer requires more than one sentence, reconsider the project's justification before proceeding.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>🗺️</span><h4>Balanced Scorecard — Irish Charity Adaptation</h4></div>
+<div class="fw-body">
+<table class="fw-table">
+<tr><th>Perspective</th><th>Key Questions</th></tr>
+<tr><td style="color:var(--gold2)"><strong>Mission Impact</strong></td><td>Are we achieving charitable objects? Beneficiaries served vs. target?</td></tr>
+<tr><td style="color:var(--gold2)"><strong>Funder / Stakeholder</strong></td><td>Are funders satisfied? Reports submitted accurately on time?</td></tr>
+<tr><td style="color:var(--gold2)"><strong>Internal Processes</strong></td><td>Efficient workflows? Volunteers retained? GDPR compliant?</td></tr>
+<tr><td style="color:var(--gold2)"><strong>Learning &amp; Growth</strong></td><td>Is the team developing? Are past lessons applied?</td></tr>
+</table>
+</div>
+<div class="fw-cite">Kaplan &amp; Norton (1992). Harvard Business Review, 70(1), 71–79. · Porter, M.E. (1979). HBR, 57(2), 137–145.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Animated Explainer</span></div>
+<a aria-label="Watch on YouTube: The Strategic Project Manager" class="loading yt-thumb" href="https://www.youtube.com/watch?v=pvz5gH06kwc" rel="noopener noreferrer" target="_blank"><img alt="The Strategic Project Manager" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/pvz5gH06kwc/0.jpg" data-thumb-hq="https://img.youtube.com/vi/pvz5gH06kwc/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/pvz5gH06kwc/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/pvz5gH06kwc/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/pvz5gH06kwc/sddefault.jpg" data-ytid="pvz5gH06kwc" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/pvz5gH06kwc/hqdefault.jpg';" src="https://img.youtube.com/vi/pvz5gH06kwc/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">The Strategic Project Manager</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>The Strategic Project Manager</strong> — <a href="https://www.youtube.com/@PMInstitute" rel="noopener" target="_blank">Project Management Institute</a> · PMI video on aligning projects with organisational strategy. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · SWOT &amp; PESTLE</span></div>
+<a aria-label="Watch on YouTube: How to Be a Strategic Project Manager" class="loading yt-thumb" href="https://www.youtube.com/watch?v=KsK131AFjzw" rel="noopener noreferrer" target="_blank"><img alt="How to Be a Strategic Project Manager" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/KsK131AFjzw/0.jpg" data-thumb-hq="https://img.youtube.com/vi/KsK131AFjzw/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/KsK131AFjzw/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/KsK131AFjzw/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/KsK131AFjzw/sddefault.jpg" data-ytid="KsK131AFjzw" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/KsK131AFjzw/hqdefault.jpg';" src="https://img.youtube.com/vi/KsK131AFjzw/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">How to Be a Strategic Project Manager</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>How to Be a Strategic Project Manager</strong> — <a href="https://www.youtube.com/@Onlinepmcourses" rel="noopener" target="_blank">Online PM Courses</a> · Practical guide on moving from task delivery to strategic project leadership. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 08 PLANNING -->
+<!-- ============================================================ -->
+<section class="ts" id="planning">
+<div class="ts-banner">
+<img alt="Project planning calendar" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#0a1520,#0b0c0e)'" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">08</span>
+<span class="ts-tag">Topic Eight</span>
+<h2>Planning</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">A plan is not a prediction — it is a baseline against which to measure reality. Planning forces decisions that would otherwise be deferred until they become costly problems.</p>
+<p class="ts-text">The <strong>Work Breakdown Structure (WBS)</strong> decomposes total scope into manageable work packages (ideally under 40 hours each), creating a shared understanding of what the project includes — and excludes. The <strong>Critical Path Method (CPM)</strong> identifies the longest sequence of dependent tasks: any delay there delays the entire project. Activities with float can absorb delay. This distinction drives smarter resource allocation. <strong>Three-point estimation</strong> (Optimistic, Most Likely, Pessimistic) produces more reliable estimates than single-point guesses — always weighted toward the most likely scenario.</p>
+<div class="callout">
+<div class="callout-lbl">Free Tools for Irish SMEs</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Break the work into a WBS before scheduling.</span></div><div class="action-item"><b>Biggest mistake</b><span>Creating a timeline before defining deliverables.</span></div><div class="action-item"><b>Pro tip</b><span>Estimate with the people who will actually do the work.</span></div></div>
+<p>GanttProject (free, open-source), ClickUp free tier, Trello Timeline, Notion templates, and Google Sheets with traffic light formatting are all sufficient for most small Irish project contexts.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>📅</span><h4>Seven-Step Planning Sequence</h4></div>
+<div class="fw-body">
+<ul class="fw-list">
+<li><span class="fw-num">1</span><span><strong>Define scope</strong> — Write a Scope Statement with inclusions, exclusions, constraints, and assumptions.</span></li>
+<li><span class="fw-num">2</span><span><strong>Build WBS</strong> — Decompose deliverables to work packages &lt;40 hours, single owner each.</span></li>
+<li><span class="fw-num">3</span><span><strong>Sequence activities</strong> — Identify dependencies; build a network diagram.</span></li>
+<li><span class="fw-num">4</span><span><strong>Estimate durations</strong> — Three-point method. Involve those doing the work.</span></li>
+<li><span class="fw-num">5</span><span><strong>Build schedule</strong> — Gantt chart; identify critical path.</span></li>
+<li><span class="fw-num">6</span><span><strong>Estimate costs</strong> — Resources, materials, 15–20% contingency reserve.</span></li>
+<li><span class="fw-num">7</span><span><strong>Baseline &amp; approve</strong> — Freeze scope, schedule, budget. Implement formal change control.</span></li>
+</ul>
+</div>
+<div class="fw-cite">PMI (2021). PMBOK, 7th Ed. · Flyvbjerg et al. (2003). Megaprojects and Risk. Cambridge UP.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Animated Explainer</span></div>
+<a aria-label="Watch on YouTube: WBS, Gantt Chart and Critical Path Explained" class="loading yt-thumb" href="https://www.youtube.com/watch?v=YDxAKKVdMVM" rel="noopener noreferrer" target="_blank"><img alt="WBS, Gantt Chart and Critical Path Explained" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/YDxAKKVdMVM/0.jpg" data-thumb-hq="https://img.youtube.com/vi/YDxAKKVdMVM/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/YDxAKKVdMVM/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/YDxAKKVdMVM/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/YDxAKKVdMVM/sddefault.jpg" data-ytid="YDxAKKVdMVM" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/YDxAKKVdMVM/hqdefault.jpg';" src="https://img.youtube.com/vi/YDxAKKVdMVM/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">WBS, Gantt Chart and Critical Path Explained</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>WBS, Gantt Chart and Critical Path Explained</strong> — <a href="https://www.youtube.com/@ProperProjectManagement" rel="noopener" target="_blank">Proper Project Management</a> · Highly useful planning video covering WBS, Gantt charts and critical path. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Critical Path Method</span></div>
+<a aria-label="Watch on YouTube: How to Make a Project Management Plan" class="loading yt-thumb" href="https://www.youtube.com/watch?v=qb80N-HfKbk" rel="noopener noreferrer" target="_blank"><img alt="How to Make a Project Management Plan" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/qb80N-HfKbk/0.jpg" data-thumb-hq="https://img.youtube.com/vi/qb80N-HfKbk/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/qb80N-HfKbk/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/qb80N-HfKbk/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/qb80N-HfKbk/sddefault.jpg" data-ytid="qb80N-HfKbk" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/qb80N-HfKbk/hqdefault.jpg';" src="https://img.youtube.com/vi/qb80N-HfKbk/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">How to Make a Project Management Plan</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>How to Make a Project Management Plan</strong> — <a href="https://www.youtube.com/@ProjectManager" rel="noopener" target="_blank">ProjectManager</a> · Step-by-step guide to building a complete project management plan. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 09 IMPLEMENTATION -->
+<!-- ============================================================ -->
+<section class="ts" id="implementation">
+<div class="ts-banner">
+<img alt="Implementation technology" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#101a10,#0b0c0e)'" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">09</span>
+<span class="ts-tag">Topic Nine</span>
+<h2>Implementation</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">Implementation is where strategy meets reality — and where most projects encounter their most significant resistance. Most change failures are human and cultural, not technical.</p>
+<p class="ts-text"><strong>Kotter's 8-Step Change Model (1996)</strong> sequences implementation to account for both rational and emotional dimensions of human behaviour. Its most critical insight: declaring victory after early wins — before change is embedded in culture — is the single most common cause of change reversal. The <strong>RACI Matrix</strong> (Responsible, Accountable, Consulted, Informed) resolves role ambiguity — the most common cause of implementation failure: when everyone assumes someone else owns a task, nothing gets done. <strong>Earned Value Management (EVM)</strong> provides real-time quantitative monitoring via CPI and SPI indices.</p>
+<div class="callout">
+<div class="callout-lbl">For Small Irish Organisations</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Assign RACI ownership for every major deliverable.</span></div><div class="action-item"><b>Biggest mistake</b><span>Confusing activity with progress.</span></div><div class="action-item"><b>Pro tip</b><span>Track milestones, blockers and change adoption together.</span></div></div>
+<p>A weekly traffic light dashboard (Red/Amber/Green), shared action log, and brief standing check-ins deliver more practical value than sophisticated software that goes un-updated. Discipline of use matters more than tool sophistication.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>🚀</span><h4>Kotter's 8-Step Model</h4></div>
+<div class="fw-body">
+<ul class="fw-list">
+<li><span class="fw-num">1</span><span>Create a compelling sense of urgency — why must we change now?</span></li>
+<li><span class="fw-num">2</span><span>Build a guiding coalition of credible, influential leaders</span></li>
+<li><span class="fw-num">3</span><span>Form a clear strategic vision and specific initiatives</span></li>
+<li><span class="fw-num">4</span><span>Communicate widely and honestly — enlist a volunteer army</span></li>
+<li><span class="fw-num">5</span><span>Enable action by removing structural and cultural barriers</span></li>
+<li><span class="fw-num">6</span><span>Generate and celebrate short-term wins visibly</span></li>
+<li><span class="fw-num">7</span><span>Sustain acceleration — do not declare victory prematurely</span></li>
+<li><span class="fw-num">8</span><span>Institute change — embed in culture, systems, and hiring</span></li>
+</ul>
+</div>
+<div class="fw-cite">Kotter, J.P. (1996). Leading Change. Harvard Business School Press.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Animated Explainer</span></div>
+<a aria-label="Watch on YouTube: Lessons from Major Transformational Projects" class="loading yt-thumb" href="https://www.youtube.com/watch?v=fWlfCmst3v4" rel="noopener noreferrer" target="_blank"><img alt="Lessons from Major Transformational Projects" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/fWlfCmst3v4/0.jpg" data-thumb-hq="https://img.youtube.com/vi/fWlfCmst3v4/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/fWlfCmst3v4/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/fWlfCmst3v4/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/fWlfCmst3v4/sddefault.jpg" data-ytid="fWlfCmst3v4" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/fWlfCmst3v4/hqdefault.jpg';" src="https://img.youtube.com/vi/fWlfCmst3v4/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Lessons from Major Transformational Projects</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Lessons from Major Transformational Projects</strong> — <a href="https://www.youtube.com/@associationforprojectmanagement" rel="noopener" target="_blank">Association for Project Management</a> · Professional implementation/change video focused on transformation delivery. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · RACI Matrix</span></div>
+<a aria-label="Watch on YouTube: Effective Project Planning Techniques" class="loading yt-thumb" href="https://www.youtube.com/watch?v=3rNYcTBZ7Ag" rel="noopener noreferrer" target="_blank"><img alt="Effective Project Planning Techniques" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/3rNYcTBZ7Ag/0.jpg" data-thumb-hq="https://img.youtube.com/vi/3rNYcTBZ7Ag/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/3rNYcTBZ7Ag/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/3rNYcTBZ7Ag/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/3rNYcTBZ7Ag/sddefault.jpg" data-ytid="3rNYcTBZ7Ag" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/3rNYcTBZ7Ag/hqdefault.jpg';" src="https://img.youtube.com/vi/3rNYcTBZ7Ag/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Effective Project Planning Techniques</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Effective Project Planning Techniques</strong> — <a href="https://www.youtube.com/@AdrianaGirdler" rel="noopener" target="_blank">Adriana Girdler</a> · Practical delivery-focused guidance for turning planning into execution. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 10 STAKEHOLDERS -->
+<!-- ============================================================ -->
+<section class="ts" id="stakeholders">
+<div class="ts-banner">
+<img alt="Stakeholders meeting" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#0a1520,#0b0c0e)'" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">10</span>
+<span class="ts-tag">Topic Ten</span>
+<h2>Stakeholders</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">A project's ultimate success is judged by its stakeholders. Managing their expectations, concerns, and contributions is a core PM discipline with its own tools and deliverables.</p>
+<p class="ts-text"><strong>Freeman's Stakeholder Theory (1984)</strong> defines stakeholders as anyone who can affect or is affected by the project. For Irish community projects, neighbours, local councillors, and social media audiences are stakeholders — not just funders and clients. The <strong>Power/Interest Grid</strong> (Mendelow, 1991) maps stakeholders into four quadrants: Manage Closely, Keep Satisfied, Keep Informed, and Monitor. Misclassifying a dormant "Monitor" stakeholder who later mobilises against your project is a classic and avoidable failure mode.</p>
+<div class="callout">
+<div class="callout-lbl">Irish Context — Community Engagement</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Map power and interest early.</span></div><div class="action-item"><b>Biggest mistake</b><span>Communicating the same message to everyone.</span></div><div class="action-item"><b>Pro tip</b><span>Give high-power stakeholders concise decision-focused updates.</span></div></div>
+<p>Early, genuine consultation prevents costly late-stage objections. Communities with strong social capital can mobilise rapidly. In Ireland, the Planning and Development Act 2000 mandates formal engagement for larger projects. The principle applies at any scale.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>🤝</span><h4>Power / Interest Grid</h4></div>
+<div class="fw-body">
+<table class="fw-table">
+<tr><th></th><th>Low Interest</th><th>High Interest</th></tr>
+<tr><td><strong>High Power</strong></td><td>Keep Satisfied</td><td style="color:#e8c85a">Manage Closely</td></tr>
+<tr><td><strong>Low Power</strong></td><td>Monitor</td><td>Keep Informed</td></tr>
+</table>
+<p>Map all stakeholders at initiation. Update at each phase gate. Never allow "Monitor" stakeholders to go unreviewed for more than one phase.</p>
+</div>
+<div class="fw-cite">Freeman, R.E. (1984). Strategic Management: A Stakeholder Approach. Pitman. · Mendelow, A. (1991). Proceedings, 2nd International Conference on Information Systems.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Animated Explainer</span></div>
+<a aria-label="Watch on YouTube: What is Stakeholder Management?" class="loading yt-thumb" href="https://www.youtube.com/watch?v=-tNHplQ_-hw" rel="noopener noreferrer" target="_blank"><img alt="What is Stakeholder Management?" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/-tNHplQ_-hw/0.jpg" data-thumb-hq="https://img.youtube.com/vi/-tNHplQ_-hw/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/-tNHplQ_-hw/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/-tNHplQ_-hw/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/-tNHplQ_-hw/sddefault.jpg" data-ytid="-tNHplQ_-hw" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/-tNHplQ_-hw/hqdefault.jpg';" src="https://img.youtube.com/vi/-tNHplQ_-hw/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">What is Stakeholder Management?</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>What is Stakeholder Management?</strong> — <a href="https://www.youtube.com/@Onlinepmcourses" rel="noopener" target="_blank">Online PM Courses</a> · High-view stakeholder management explainer for project managers. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Power/Interest Grid</span></div>
+<a aria-label="Watch on YouTube: How to Map and Manage Project Stakeholders" class="loading yt-thumb" href="https://www.youtube.com/watch?v=brIoRSdrGkU" rel="noopener noreferrer" target="_blank"><img alt="How to Map and Manage Project Stakeholders" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/brIoRSdrGkU/0.jpg" data-thumb-hq="https://img.youtube.com/vi/brIoRSdrGkU/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/brIoRSdrGkU/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/brIoRSdrGkU/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/brIoRSdrGkU/sddefault.jpg" data-ytid="brIoRSdrGkU" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/brIoRSdrGkU/hqdefault.jpg';" src="https://img.youtube.com/vi/brIoRSdrGkU/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">How to Map and Manage Project Stakeholders</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>How to Map and Manage Project Stakeholders</strong> — <a href="https://www.youtube.com/@Microsoft" rel="noopener" target="_blank">Microsoft / Project Management</a> · Stakeholder mapping and prioritisation guidance aligned with PMI practice. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 11 METHODOLOGIES -->
+<!-- ============================================================ -->
+<section class="ts" id="methodologies">
+<div class="ts-banner">
+<img alt="Agile methodology board" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#10101a,#0b0c0e)'" src="https://images.unsplash.com/photo-1557804483-ef3f8fbae7f9?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">11</span>
+<span class="ts-tag">Topic Eleven</span>
+<h2>Methodologies</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">No single methodology fits all contexts. The choice between Waterfall, Agile, and hybrid approaches should be driven by requirement stability and organisational capacity — not industry fashion.</p>
+<p class="ts-text"><strong>Waterfall</strong> (Royce, 1970) is sequential and works well when requirements are fixed: physical infrastructure, compliance programmes, annual events. Its weakness: problems discovered late are expensive to revisit. <strong>Agile</strong> (Beck et al., 2001) delivers iteratively in short sprints, welcoming changing requirements — ideal for digital, marketing, and R&amp;D contexts. <strong>Scrum</strong> structures Agile into 2–4 week sprints with four ceremonies: Planning, Standup, Review, Retrospective. <strong>Kanban</strong> uses a visual board to manage continuous flow work — suited to operations and support functions.</p>
+<div class="callout">
+<div class="callout-lbl">Hybrid Approach for Irish Organisations</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Choose the method based on uncertainty, not fashion.</span></div><div class="action-item"><b>Biggest mistake</b><span>Calling everything Agile without changing behaviours.</span></div><div class="action-item"><b>Pro tip</b><span>Use hybrid delivery when governance is fixed but learning is ongoing.</span></div></div>
+<p>Many successful Irish organisations use PRINCE2 governance (stage gates, board accountability) combined with Agile delivery (sprints, Kanban). This gives funders the control they require while giving delivery teams the flexibility they need.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>🔄</span><h4>Choosing the Right Methodology</h4></div>
+<div class="fw-body">
+<table class="fw-table">
+<tr><th>Factor</th><th>Waterfall</th><th>Agile</th></tr>
+<tr><td>Requirements</td><td style="color:#5cc87a">Fixed &amp; clear</td><td style="color:#e8c85a">Evolving</td></tr>
+<tr><td>Delivery</td><td>End of project</td><td style="color:#5cc87a">Each sprint</td></tr>
+<tr><td>Change cost</td><td style="color:#e05c5c">High</td><td style="color:#5cc87a">Low</td></tr>
+<tr><td>Best for</td><td>Construction, compliance</td><td>Digital, marketing, R&amp;D</td></tr>
+</table>
+</div>
+<div class="fw-cite">Beck, K. et al. (2001). Manifesto for Agile Software Development. agilemanifesto.org. · Royce, W.W. (1970). Proceedings of IEEE WESCON, 26, 1–9.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Animated Explainer</span></div>
+<a aria-label="Watch on YouTube: Agile vs Waterfall vs Scrum: Which Project Management Methodology?" class="loading yt-thumb" href="https://www.youtube.com/watch?v=7BTZE-Smbhw" rel="noopener noreferrer" target="_blank"><img alt="Agile vs Waterfall vs Scrum: Which Project Management Methodology?" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/7BTZE-Smbhw/0.jpg" data-thumb-hq="https://img.youtube.com/vi/7BTZE-Smbhw/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/7BTZE-Smbhw/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/7BTZE-Smbhw/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/7BTZE-Smbhw/sddefault.jpg" data-ytid="7BTZE-Smbhw" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/7BTZE-Smbhw/hqdefault.jpg';" src="https://img.youtube.com/vi/7BTZE-Smbhw/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Agile vs Waterfall vs Scrum: Which Project Management Methodology?</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>Agile vs Waterfall vs Scrum: Which Project Management Methodology?</strong> — <a href="https://www.youtube.com/@ProjectManagementTraining" rel="noopener" target="_blank">Project Management Training</a> · Comparison of agile, waterfall and scrum approaches. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · Scrum Framework</span></div>
+<a aria-label="Watch on YouTube: How to Choose the Right Project Management Methodology" class="loading yt-thumb" href="https://www.youtube.com/watch?v=6xQ6JB2PDio" rel="noopener noreferrer" target="_blank"><img alt="How to Choose the Right Project Management Methodology" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/6xQ6JB2PDio/0.jpg" data-thumb-hq="https://img.youtube.com/vi/6xQ6JB2PDio/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/6xQ6JB2PDio/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/6xQ6JB2PDio/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/6xQ6JB2PDio/sddefault.jpg" data-ytid="6xQ6JB2PDio" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/6xQ6JB2PDio/hqdefault.jpg';" src="https://img.youtube.com/vi/6xQ6JB2PDio/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">How to Choose the Right Project Management Methodology</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>How to Choose the Right Project Management Methodology</strong> — <a href="https://www.youtube.com/@ProjectManager" rel="noopener" target="_blank">ProjectManager</a> · Practical methodology selection guide covering waterfall, agile, scrum, kanban and lean. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- 12 AI -->
+<!-- ============================================================ -->
+<section class="ts" id="ai">
+<div class="ts-banner">
+<img alt="Artificial intelligence" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#0a0a1a,#0b0c0e)'" src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="ts-banner-content">
+<span class="ts-n">12</span>
+<span class="ts-tag">Topic Twelve</span>
+<h2>Artificial Intelligence</h2>
+</div>
+</div>
+<div class="ts-body reveal">
+<div class="ts-left">
+<p class="ts-lead">AI is redistributing where project managers spend their time — moving administrative burden to machines, leaving strategic judgment, stakeholder trust, and ethical decision-making to humans. This is a significant opportunity for skilled practitioners.</p>
+<p class="ts-text">Generative AI tools (ChatGPT, Claude, Gemini) assist with stakeholder communication drafts, risk register generation, meeting summarisation, and research synthesis — with human verification required. <strong>McKinsey (2023)</strong> estimates AI could automate 20–30% of current PM tasks. The <strong>EU AI Act (2024)</strong> — the world's first comprehensive AI law — classifies most PM applications (scheduling, drafting) as low-risk, but AI used in hiring or performance evaluation requires additional governance. Critical warning: never input confidential client data or beneficiary personal information into public AI tools — GDPR applies regardless.</p>
+<div class="callout">
+<div class="callout-lbl">AI Tools for Irish SMEs &amp; Charities</div><div class="action-pack"><div class="action-item"><b>If you only do one thing</b><span>Use AI for drafts and checks, not unsupported claims.</span></div><div class="action-item"><b>Biggest mistake</b><span>Pasting AI text without verification or disclosure.</span></div><div class="action-item"><b>Pro tip</b><span>Keep prompts, sources and edits as an audit trail.</span></div></div>
+<p>Microsoft Copilot (bundled with M365), Notion AI (€8/month), Otter.ai for meeting transcription (free tier), and Trello Butler automation are all accessible and GDPR-compliant with appropriate data processing agreements.</p>
+</div>
+<div class="fw-box">
+<div class="fw-head"><span>🤖</span><h4>AI Tool Selection Guide</h4></div>
+<div class="fw-body">
+<table class="fw-table">
+<tr><th>Tool</th><th>Best PM Use</th></tr>
+<tr><td style="color:var(--gold2)"><strong>Microsoft Copilot</strong></td><td>Reports, meeting summaries, Project integration</td></tr>
+<tr><td style="color:var(--gold2)"><strong>Notion AI</strong></td><td>Documentation, action tracking, knowledge bases</td></tr>
+<tr><td style="color:var(--gold2)"><strong>Claude / ChatGPT</strong></td><td>Risk ID, stakeholder comms drafts, research</td></tr>
+<tr><td style="color:var(--gold2)"><strong>Otter.ai</strong></td><td>Meeting transcription &amp; action item extraction</td></tr>
+</table>
+</div>
+<div class="fw-cite">Manyika, J. et al. (2023). The Economic Potential of Generative AI. McKinsey Global Institute. · European Parliament (2024). AI Act. Regulation (EU) 2024/1689.</div>
+</div>
+</div>
+<div class="ts-right">
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · AI in PM</span></div>
+<a aria-label="Watch on YouTube: 7 New AI Tools Every Project Manager Needs in 2026" class="loading yt-thumb" href="https://www.youtube.com/watch?v=VD8xC1QKJcg" rel="noopener noreferrer" target="_blank"><img alt="7 New AI Tools Every Project Manager Needs in 2026" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/VD8xC1QKJcg/0.jpg" data-thumb-hq="https://img.youtube.com/vi/VD8xC1QKJcg/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/VD8xC1QKJcg/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/VD8xC1QKJcg/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/VD8xC1QKJcg/sddefault.jpg" data-ytid="VD8xC1QKJcg" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/VD8xC1QKJcg/hqdefault.jpg';" src="https://img.youtube.com/vi/VD8xC1QKJcg/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">7 New AI Tools Every Project Manager Needs in 2026</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>7 New AI Tools Every Project Manager Needs in 2026</strong> — <a href="https://www.youtube.com/@PMPwithRay" rel="noopener" target="_blank">PMPwithRay</a> · Fresh AI tools video for modern project managers. All rights belong to the creator.</div>
+</div>
+<div class="vid-block">
+<div class="vid-tag"><span class="dot"></span><span>Video · EU AI Act</span></div>
+<a aria-label="Watch on YouTube: 6 AI Tools for Project Managers that Go Beyond ChatGPT" class="loading yt-thumb" href="https://www.youtube.com/watch?v=M019OLboadw" rel="noopener noreferrer" target="_blank"><img alt="6 AI Tools for Project Managers that Go Beyond ChatGPT" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/M019OLboadw/0.jpg" data-thumb-hq="https://img.youtube.com/vi/M019OLboadw/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/M019OLboadw/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/M019OLboadw/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/M019OLboadw/sddefault.jpg" data-ytid="M019OLboadw" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/M019OLboadw/hqdefault.jpg';" src="https://img.youtube.com/vi/M019OLboadw/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">6 AI Tools for Project Managers that Go Beyond ChatGPT</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="vid-credit">▶ <strong>6 AI Tools for Project Managers that Go Beyond ChatGPT</strong> — <a href="https://www.youtube.com/@RebelsGuidetoPM" rel="noopener" target="_blank">Rebel’s Guide to Project Management</a> · Practical AI tools overview for project planning, reporting and delivery workflows. All rights belong to the creator.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ============================================================ -->
+
+<!-- FINAL PM CHECKLIST -->
+<section class="final-checklist" id="checklist"><div class="checklist-grid reveal"><div class="checklist-card"><span class="section-label">Final Output</span><h3>Before you start any project</h3><p>This checklist converts the guide into a practical decision tool. It helps a small business, charity or student consultancy team test whether a project is ready to move from idea to delivery.</p></div><div class="checks"><div class="check">Objectives are clear and linked to real organisational value.</div><div class="check">Stakeholders are mapped with tailored communication needs.</div><div class="check">Risks have owners, scores, responses and review dates.</div><div class="check">Scope is realistic for available budget, time and people.</div><div class="check">Governance is defined: who decides, approves and escalates.</div><div class="check">Ethics, sustainability and accessibility have been considered early.</div><div class="check">The delivery method fits the uncertainty of the work.</div><div class="check">Lessons learned will be captured at the end.</div></div></div></section>
+
+<!-- PODCASTS -->
+<!-- ============================================================ -->
+<section class="podcasts" id="podcasts">
+<div class="podcasts-banner reveal">
+<img alt="Podcasting microphone" decoding="async" height="788" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#1a100a,#0b0c0e)'" src="https://images.unsplash.com/photo-1478737270664-a7c6dbfb50c0?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" width="1400"/>
+<div class="podcasts-banner-text">
+<span class="section-label">Audio Resources</span>
+<h2>Recommended Listening</h2>
+<p>Three exceptional podcast series covering leadership, strategy, ethics, methodologies, and the future of work — freely accessible to all Irish practitioners and students.</p>
+</div>
+</div>
+<div class="pod-grid reveal">
+<!-- Podcast 1: HBR IdeaCast -->
+<div class="pod-card">
+<a aria-label="Watch on YouTube: Inside PMBOK Guide 8: What Project Managers Must Know" class="loading yt-thumb" href="https://www.youtube.com/watch?v=k4TgpmRUWxU" rel="noopener noreferrer" target="_blank"><img alt="Inside PMBOK Guide 8: What Project Managers Must Know" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/k4TgpmRUWxU/0.jpg" data-thumb-hq="https://img.youtube.com/vi/k4TgpmRUWxU/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/k4TgpmRUWxU/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/k4TgpmRUWxU/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/k4TgpmRUWxU/sddefault.jpg" data-ytid="k4TgpmRUWxU" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/k4TgpmRUWxU/hqdefault.jpg';" src="https://img.youtube.com/vi/k4TgpmRUWxU/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">Inside PMBOK Guide 8: What Project Managers Must Know</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="pod-info">
+<div class="pod-show">HBR IdeaCast · Harvard Business Review</div>
+<div class="pod-title">What Separates High-Performing Teams</div>
+<div class="pod-desc">Harvard Business Review's flagship podcast — deeply researched conversations with world-leading academics and practitioners on leadership, strategy, ethics, and organisational behaviour. New episodes weekly. Available on Spotify, Apple Podcasts, and YouTube.</div>
+<div class="pod-topics">
+<span class="pod-topic">Teams</span>
+<span class="pod-topic">Leadership</span>
+<span class="pod-topic">Ethics</span>
+<span class="pod-topic">Strategy</span>
+</div>
+</div>
+</div>
+<!-- Podcast 2: ProjectManager.com Channel -->
+<div class="pod-card">
+<a aria-label="Watch on YouTube: The Four Pillars of Project Success" class="loading yt-thumb" href="https://www.youtube.com/watch?v=OOlvrdaIsN0" rel="noopener noreferrer" target="_blank"><img alt="The Four Pillars of Project Success" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/OOlvrdaIsN0/0.jpg" data-thumb-hq="https://img.youtube.com/vi/OOlvrdaIsN0/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/OOlvrdaIsN0/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/OOlvrdaIsN0/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/OOlvrdaIsN0/sddefault.jpg" data-ytid="OOlvrdaIsN0" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/OOlvrdaIsN0/hqdefault.jpg';" src="https://img.youtube.com/vi/OOlvrdaIsN0/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">The Four Pillars of Project Success</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="pod-info">
+<div class="pod-show">ProjectManager.com · PM Education Series</div>
+<div class="pod-title">Project Management Fundamentals &amp; Tools</div>
+<div class="pod-desc">ProjectManager.com's educational series provides accessible, practitioner-focused content on planning, risk, methodologies, and implementation. Particularly suited to small business owners and charity managers beginning their PM journey. Free on YouTube.</div>
+<div class="pod-topics">
+<span class="pod-topic">Risk</span>
+<span class="pod-topic">Planning</span>
+<span class="pod-topic">Methodologies</span>
+<span class="pod-topic">Implementation</span>
+</div>
+</div>
+</div>
+<!-- Podcast 3: Adam Grant / TED -->
+<div class="pod-card">
+<a aria-label="Watch on YouTube: How to Communicate Project Value to Leadership" class="loading yt-thumb" href="https://www.youtube.com/watch?v=S11O8QHKZ8g" rel="noopener noreferrer" target="_blank"><img alt="How to Communicate Project Value to Leadership" class="yt-thumb-img" data-thumb-default="https://img.youtube.com/vi/S11O8QHKZ8g/0.jpg" data-thumb-hq="https://img.youtube.com/vi/S11O8QHKZ8g/hqdefault.jpg" data-thumb-max="https://img.youtube.com/vi/S11O8QHKZ8g/maxresdefault.jpg" data-thumb-mq="https://img.youtube.com/vi/S11O8QHKZ8g/mqdefault.jpg" data-thumb-sd="https://img.youtube.com/vi/S11O8QHKZ8g/sddefault.jpg" data-ytid="S11O8QHKZ8g" decoding="async" height="720" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/S11O8QHKZ8g/hqdefault.jpg';" src="https://img.youtube.com/vi/S11O8QHKZ8g/maxresdefault.jpg" width="1280"/><span class="yt-thumb-overlay"></span><span aria-hidden="true" class="yt-thumb-play"><svg viewbox="0 0 68 48" xmlns="http://www.w3.org/2000/svg"><path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.85"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg></span><span class="yt-thumb-title">How to Communicate Project Value to Leadership</span><span class="yt-thumb-badge">YouTube</span></a>
+<div class="pod-info">
+<div class="pod-show">WorkLife with Adam Grant · TED</div>
+<div class="pod-title">Re-Thinking Work, Teams &amp; Leadership</div>
+<div class="pod-desc">Organisational psychologist Adam Grant explores the science of making work more fulfilling, meaningful, and equitable. Episodes cover psychological safety, ethical decision-making, motivation, and team dynamics — directly applicable to all 12 PM topics. Available on all major platforms.</div>
+<div class="pod-topics">
+<span class="pod-topic">Teams</span>
+<span class="pod-topic">Leadership</span>
+<span class="pod-topic">Ethics</span>
+<span class="pod-topic">Stakeholders</span>
+</div>
+</div>
+</div>
+</div>
+<div class="reveal" style="margin-top:2rem;padding:1.3rem 1.8rem;background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.15);border-radius:4px;max-width:900px">
+<p style="font-size:.83rem;color:rgba(255,255,255,.5);line-height:1.8"><strong style="color:rgba(255,255,255,.75)">Additional Audio Resources:</strong> The <em>Rebels Guide to PM Podcast</em> (rebelsguidetopm.com) provides Agile and Waterfall content accessible to non-specialists. The <em>PMI Projectified Podcast</em> (available on all major platforms) covers AI, sustainability, and governance — directly mapping to the rubric topics in this guide. All are freely accessible in Ireland.</p>
+</div>
+</section>
+<!-- ============================================================ -->
+<!-- REFERENCES -->
+<!-- ============================================================ -->
+<section class="refs" id="refs">
+<h2 class="reveal">References</h2>
+<span class="refs-sub reveal">Academic &amp; professional sources — all external to programme textbooks and lecture notes</span>
+<div class="refs-grid reveal">
+<div>
+<div class="ref">Axelos (2017). <em>Managing Successful Projects with PRINCE2</em>, 6th Ed. The Stationery Office.</div>
+<div class="ref">Beck, K. et al. (2001). <em>Manifesto for Agile Software Development</em>. agilemanifesto.org</div>
+<div class="ref">Belbin, R.M. (1981). <em>Management Teams: Why They Succeed or Fail</em>. Butterworth-Heinemann.</div>
+<div class="ref">Burns, J.M. (1978). <em>Leadership</em>. Harper &amp; Row.</div>
+<div class="ref">Charities Regulator (2021). <em>Governance Code for Community, Voluntary and Charitable Organisations in Ireland</em>. Dublin.</div>
+<div class="ref">Charities Regulator (2023). <em>Risk Management Guidance for Charities</em>. Dublin: Charities Regulator.</div>
+<div class="ref">Elkington, J. (1994). Towards the sustainable corporation. <em>California Management Review</em>, 36(2), 90–100.</div>
+<div class="ref">Ellen MacArthur Foundation (2013). <em>Towards the Circular Economy</em>. Ellen MacArthur Foundation.</div>
+<div class="ref">European Parliament (2024). Artificial Intelligence Act. <em>Regulation (EU) 2024/1689</em>.</div>
+<div class="ref">Flyvbjerg, B., Bruzelius, N. &amp; Rothengatter, W. (2003). <em>Megaprojects and Risk</em>. Cambridge University Press.</div>
+<div class="ref">Freeman, R.E. (1984). <em>Strategic Management: A Stakeholder Approach</em>. Pitman Publishing.</div>
+<div class="ref">Goleman, D. (1995). <em>Emotional Intelligence</em>. Bantam Books.</div>
+<div class="ref">Google Re:Work (2016). <em>The five keys to a successful Google team</em>. re.work</div>
+</div>
+<div>
+<div class="ref">Hersey, P. &amp; Blanchard, K.H. (1969). Life cycle theory of leadership. <em>Training &amp; Development Journal</em>, 23(5), 26–34.</div>
+<div class="ref">ISO 31000:2018. <em>Risk Management — Guidelines</em>. International Organization for Standardization.</div>
+<div class="ref">Kaplan, R.S. &amp; Norton, D.P. (1992). The balanced scorecard. <em>Harvard Business Review</em>, 70(1), 71–79.</div>
+<div class="ref">Kotter, J.P. (1996). <em>Leading Change</em>. Harvard Business School Press.</div>
+<div class="ref">Manyika, J. et al. (2023). <em>The Economic Potential of Generative AI</em>. McKinsey Global Institute.</div>
+<div class="ref">Mendelow, A. (1991). Stakeholder mapping. <em>Proceedings of the 2nd International Conference on Information Systems</em>. Cambridge, MA.</div>
+<div class="ref">Pink, D.H. (2009). <em>Drive: The Surprising Truth About What Motivates Us</em>. Riverhead Books.</div>
+<div class="ref">Porter, M.E. (1979). How competitive forces shape strategy. <em>Harvard Business Review</em>, 57(2), 137–145.</div>
+<div class="ref">Project Management Institute (2006). <em>PMI Code of Ethics and Professional Conduct</em>. PMI.</div>
+<div class="ref">Project Management Institute (2021). <em>A Guide to the PMBOK</em>, 7th Ed. PMI.</div>
+<div class="ref">Royce, W.W. (1970). Managing the development of large software systems. <em>IEEE WESCON</em>, 26, 1–9.</div>
+<div class="ref">Tuckman, B.W. (1965). Developmental sequence in small groups. <em>Psychological Bulletin</em>, 63(6), 384–399.</div>
+<div class="ref">Turner, J.R. (2009). <em>The Handbook of Project-Based Management</em>, 3rd Ed. McGraw-Hill.</div>
+<div class="ref">United Nations (2015). <em>Transforming our World: The 2030 Agenda</em>. UN Resolution A/RES/70/1.</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div class="foot-logo">PM Guide — Ireland</div>
+<div class="foot-info">UCD Michael Smurfit Graduate Business School<br/>Made and developed by <strong>Priyam Kapri</strong></div>
+</footer>
+<script>
+// ---------- Custom cursor disabled for publication accessibility ----------
+
+// ---------- Scroll reveal ----------
+(function(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+    return;
+  }
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('in'), i*55);
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.06,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+})();
+
+// ---------- Mobile nav hamburger ----------
+(function(){
+  const toggle=document.getElementById('navToggle');
+  const links=document.getElementById('navLinks');
+  if(!toggle||!links) return;
+  toggle.addEventListener('click',()=>{
+    const open=links.classList.toggle('open');
+    toggle.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  // Close on link click
+  links.addEventListener('click',e=>{
+    if(e.target.tagName==='A'){
+      links.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+  // Close on resize back to desktop
+  let resizeTimer;
+  window.addEventListener('resize',()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>{
+      if(window.innerWidth>1100){
+        links.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    },150);
+  });
+})();
+</script>
+<script>
+(function(){
+  const MIN_GOOD_WIDTH = 300;
+  const MIN_GOOD_HEIGHT = 160;
+  const candidates = ['thumbMax','thumbSd','thumbHq','thumbMq','thumbDefault'];
+  function testImage(url){
+    return new Promise(resolve=>{
+      const probe = new Image();
+      probe.onload = () => resolve({ok: probe.naturalWidth >= MIN_GOOD_WIDTH && probe.naturalHeight >= MIN_GOOD_HEIGHT, url});
+      probe.onerror = () => resolve({ok:false, url});
+      probe.src = url;
+    });
+  }
+  async function loadBestThumb(img){
+    const urls = [img.dataset.thumbMax, img.dataset.thumbSd, img.dataset.thumbHq, img.dataset.thumbMq, img.dataset.thumbDefault].filter(Boolean);
+    for(const url of urls){
+      const result = await testImage(url);
+      if(result.ok){
+        img.src = result.url;
+        img.closest('.yt-thumb')?.classList.remove('loading');
+        return;
+      }
+    }
+    img.src = img.dataset.thumbDefault || img.src;
+    img.closest('.yt-thumb')?.classList.remove('loading');
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.querySelectorAll('.yt-thumb-img[data-ytid]').forEach(loadBestThumb);
+  });
+})();
+
+// Engagement add-ons: progress bar + mini toolkit
+(function(){const bar=document.getElementById('progressBar');function updateProgress(){if(!bar)return;const max=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(max>0?Math.min(100,Math.max(0,(window.scrollY/max)*100)):0)+'%';}window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);updateProgress();const prob=document.getElementById('probRange'),impact=document.getElementById('impactRange'),score=document.getElementById('riskScore'),status=document.getElementById('riskStatus');function riskUpdate(){if(!prob||!impact||!score||!status)return;const val=Number(prob.value)*Number(impact.value);score.textContent=val;status.textContent=val>=16?'Escalate immediately and consider avoidance.':val>=10?'Mitigate and assign an owner.':val>=5?'Monitor with a review date.':'Accept, but keep visible.';}[prob,impact].forEach(el=>el&&el.addEventListener('input',riskUpdate));riskUpdate();const sel=document.getElementById('stakeholderSelect'),act=document.getElementById('stakeholderAction'),txt=document.getElementById('stakeholderText');const map={manage:['Manage closely','Invite early, update often and involve in key decisions.'],satisfy:['Keep satisfied','Send concise decision-focused updates and avoid overload.'],inform:['Keep informed','Use regular communication, feedback loops and simple language.'],monitor:['Monitor lightly','Check occasionally and keep a low-effort communication route open.']};function stakeholderUpdate(){if(!sel||!act||!txt)return;act.textContent=map[sel.value][0];txt.textContent=map[sel.value][1];}sel&&sel.addEventListener('change',stakeholderUpdate);stakeholderUpdate();})();
+</script>
+</body>
+</html>
